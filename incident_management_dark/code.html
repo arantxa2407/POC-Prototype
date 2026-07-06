@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Incidents Management - Control Center</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for data tables */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.1); 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #464555; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #918fa1; 
+        }
+    </style>
+<!-- Tailwind CSS with Config -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#3323cc",
+                        "inverse-on-surface": "#302f39",
+                        "on-primary": "#1d00a5",
+                        "secondary-fixed-dim": "#89ceff",
+                        "secondary-container": "#00a2e6",
+                        "surface-tint": "#c3c0ff",
+                        "surface": "#13121b",
+                        "secondary-fixed": "#c9e6ff",
+                        "on-tertiary-fixed": "#351000",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-dim": "#13121b",
+                        "on-secondary-fixed": "#001e2f",
+                        "surface-container-lowest": "#0e0d16",
+                        "on-error": "#690005",
+                        "inverse-primary": "#4d44e3",
+                        "primary-fixed": "#e2dfff",
+                        "background": "#13121b",
+                        "surface-container-low": "#1b1b24",
+                        "surface-container": "#1f1f28",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "surface-variant": "#35343e",
+                        "on-background": "#e4e1ee",
+                        "error": "#ffb4ab",
+                        "tertiary": "#ffb695",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-container": "#a44100",
+                        "primary": "#c3c0ff",
+                        "surface-container-high": "#2a2933",
+                        "surface-container-highest": "#35343e",
+                        "inverse-surface": "#e4e1ee",
+                        "primary-container": "#4f46e5",
+                        "outline": "#918fa1",
+                        "secondary": "#89ceff",
+                        "on-surface": "#e4e1ee",
+                        "on-surface-variant": "#c7c4d8",
+                        "on-secondary-container": "#00344e",
+                        "surface-bright": "#393842",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "outline-variant": "#464555",
+                        "on-secondary": "#00344d",
+                        "on-primary-container": "#dad7ff",
+                        "tertiary-fixed": "#ffdbcc",
+                        "on-tertiary": "#571f00",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#004c6e",
+                        "on-tertiary-container": "#ffd2be"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "margin-desktop": "32px",
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "headline-lg": ["Inter", "sans-serif"],
+                        "display-lg": ["Inter", "sans-serif"],
+                        "headline-md": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "mono-label": ["Inter", "monospace"],
+                        "label-md": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "mono-label": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-hidden selection:bg-primary-container selection:text-on-primary-container h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-background dark:bg-background border-b border-outline-variant/20 bg-background/80 backdrop-blur-md">
+<div class="flex items-center gap-4">
+<h1 class="text-title-lg font-title-lg text-on-background dark:text-on-background tracking-tight">Traffic Light Monitoring</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer text-label-md font-label-md">
+<span class="material-symbols-outlined mr-2 text-[20px]">location_on</span>
+                Barcelona Smart City
+            </div>
+<div class="flex items-center gap-4 text-primary dark:text-primary">
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors duration-150 flex items-center justify-center opacity-80 hover:opacity-100">
+<span class="material-symbols-outlined">schedule</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors duration-150 flex items-center justify-center opacity-80 hover:opacity-100">
+<span class="material-symbols-outlined">contrast</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-surface-container-high border border-outline-variant/30 overflow-hidden ml-2 cursor-pointer">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a smart city control room operator. The lighting is slightly dramatic, illuminated by the soft blue glow of monitor screens. The mood is focused, serious, and technological. The background is a blurred array of data dashboards." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlIxvG3PJpV934xqN-hKbWD5PuEepXG7KSVEEtAvU_S0Qfs8AYQDsT4VlXvxnZDTBIwPmqLBVBGBPtrgoqv5h2pIv4TJAGxYPrqATXLgHX6tzTI3kvBP84qwwLqo_XdTAcus5ugpQ-e0kYfeiI-VPnbXYwHWdCv9RWIADLzDCVdcPxSuKm4BUgopOP524zqwJugbZOydFJb6klhr0aYE-tDcaDnPsKZinIMKpXNxNd-JRvl3kxUXmYqil5hYlciCYX-z4jgrIUSw"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar & Main Content Wrapper -->
+<div class="flex flex-1 pt-16 h-full">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 flex flex-col p-4 gap-2 bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant/20 z-40 hidden md:flex">
+<div class="mb-6 px-4">
+<h2 class="font-title-lg text-title-lg text-primary">Barcelona Control</h2>
+<p class="font-mono-label text-mono-label text-on-surface-variant mt-1">BCN-CEN-01</p>
+</div>
+<nav class="flex flex-col gap-1">
+<!-- Dashboard -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-150 font-label-md text-label-md group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">dashboard</span>
+                    Dashboard
+                </a>
+<!-- Traffic Lights -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-150 font-label-md text-label-md group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">traffic</span>
+                    Traffic Lights
+                </a>
+<!-- Incidents (ACTIVE) -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary-container text-on-primary-container font-semibold font-label-md text-label-md scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined text-[20px] icon-fill">warning</span>
+                    Incidents
+                </a>
+<!-- Maintenance -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-150 font-label-md text-label-md group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">build</span>
+                    Maintenance
+                </a>
+<!-- Analytics -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-150 font-label-md text-label-md group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">analytics</span>
+                    Analytics
+                </a>
+<!-- Settings -->
+<div class="mt-auto">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-150 font-label-md text-label-md group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">settings</span>
+                        Settings
+                    </a>
+</div>
+</nav>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 ml-0 md:ml-64 overflow-y-auto bg-background p-margin-mobile md:p-margin-desktop">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-gutter gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background">Active Incidents</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Real-time monitoring and response management for urban traffic anomalies.</p>
+</div>
+<div class="flex gap-4">
+<!-- KPI Chips -->
+<div class="bg-surface-container border border-outline-variant/20 rounded-lg px-4 py-2 flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-error animate-pulse"></div>
+<div>
+<p class="font-mono-label text-mono-label text-on-surface-variant">Critical</p>
+<p class="font-title-lg text-title-lg text-error">3</p>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant/20 rounded-lg px-4 py-2 flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<div>
+<p class="font-mono-label text-mono-label text-on-surface-variant">High</p>
+<p class="font-title-lg text-title-lg text-tertiary">12</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter">
+<!-- Map View (Spans full width on smaller, 8 cols on XL) -->
+<section class="xl:col-span-8 bg-surface-container border border-outline-variant/20 rounded-xl overflow-hidden flex flex-col h-[500px]">
+<div class="p-4 border-b border-outline-variant/20 flex justify-between items-center bg-surface-container-low/50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant">map</span>
+<h3 class="font-title-lg text-title-lg text-on-background">Geospatial Distribution</h3>
+</div>
+<div class="flex gap-2">
+<button class="bg-surface border border-outline-variant/40 hover:bg-surface-bright text-on-surface px-3 py-1.5 rounded-md font-label-md text-label-md transition-colors">Satellite</button>
+<button class="bg-primary-container text-on-primary-container px-3 py-1.5 rounded-md font-label-md text-label-md shadow-[0_4px_8px_rgba(79,70,229,0.2)]">Topology</button>
+</div>
+</div>
+<div class="flex-1 relative bg-[#0e111a]" data-location="Barcelona" style="">
+<!-- Simulated Map Texture / Visuals -->
+<div class="absolute inset-0 opacity-40 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PGRlZnM+PHBhdHRlcm4gaWQ9ImciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTAgMGg0MHY0MEgwem0yMCAyMGgyMHYyMEgyMHoiIGZpbGw9IiMzNTM0M2UiIGZpbGwtb3BhY2l0eT0iLjIiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNnKSIvPjwvc3ZnPg==')]"></div>
+<!-- Map Overlay Image -->
+<img alt="Map View" class="w-full h-full object-cover mix-blend-screen opacity-70" data-alt="A highly stylized, dark mode digital map of Barcelona city grid. The map features deep navy and charcoal tones with neon cyan and glowing red lines indicating traffic flow and congestion points. It looks like a high-tech tactical display from a sci-fi command center, highly detailed vector style rendering." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhaM8OipCYoFcEOTzMleZcTBMXJnswJ_SXmyVDZXucKTe4I0Huaf4Af3ZTRF62dt7EMHeNTtPf_fljiPAQPMQ2uPQ9W0i4NfNV-oJ0ck1jvdMgXZoJAdldN2AUrooyzoWL1tyRHk6QGlXix9uZvkm5vmco4N_iPq8wEVAjMUvPlDWqw2E9aRI8AfKcp4KT6wx2QuWCv29ioKcolwfAnNLv4NXmy_WJwFtfC9nh844JU1_DPdakqXxExqH-PUWtMjGu8byz5ZBZsg"/>
+<!-- Incident Markers (Absolute positioned for demo) -->
+<div class="absolute top-[30%] left-[45%] w-6 h-6 -ml-3 -mt-3 flex items-center justify-center cursor-pointer group">
+<div class="absolute inset-0 bg-error rounded-full animate-ping opacity-75"></div>
+<div class="relative w-4 h-4 bg-error rounded-full border-2 border-surface-container flex items-center justify-center">
+<div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+</div>
+<div class="hidden group-hover:block absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-surface-container-highest border border-outline-variant/30 px-3 py-2 rounded shadow-lg backdrop-blur-md w-48 z-10">
+<p class="font-label-md text-label-md text-error mb-1">Critical: Hardware Failure</p>
+<p class="font-mono-label text-mono-label text-on-surface-variant">Node: BCN-NW-42</p>
+</div>
+</div>
+<div class="absolute top-[60%] left-[70%] w-6 h-6 -ml-3 -mt-3 flex items-center justify-center cursor-pointer group">
+<div class="relative w-4 h-4 bg-tertiary rounded-full border-2 border-surface-container flex items-center justify-center shadow-[0_0_12px_rgba(255,182,149,0.5)]"></div>
+</div>
+<div class="absolute top-[20%] left-[20%] w-6 h-6 -ml-3 -mt-3 flex items-center justify-center cursor-pointer group">
+<div class="relative w-4 h-4 bg-tertiary rounded-full border-2 border-surface-container flex items-center justify-center shadow-[0_0_12px_rgba(255,182,149,0.5)]"></div>
+</div>
+</div>
+</section>
+<!-- Alert Timeline (Spans 4 cols on XL) -->
+<section class="xl:col-span-4 bg-surface-container border border-outline-variant/20 rounded-xl overflow-hidden flex flex-col h-[500px]">
+<div class="p-4 border-b border-outline-variant/20 flex justify-between items-center bg-surface-container-low/50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant">history</span>
+<h3 class="font-title-lg text-title-lg text-on-background">System Event Log</h3>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-6">
+<!-- Timeline Item 1 -->
+<div class="relative pl-6">
+<div class="absolute left-1 top-1.5 w-2 h-2 rounded-full bg-error ring-4 ring-error/20 z-10"></div>
+<div class="absolute left-[7px] top-4 bottom-[-24px] w-[2px] bg-outline-variant/20"></div>
+<div class="mb-1 flex justify-between items-center">
+<span class="font-label-md text-label-md text-error">Critical Failure</span>
+<span class="font-mono-label text-mono-label text-outline">10:42 AM</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">Intersection BCN-NW-42 controller unresponsive. All lights flashing red.</p>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative pl-6">
+<div class="absolute left-1 top-1.5 w-2 h-2 rounded-full bg-tertiary ring-4 ring-tertiary/20 z-10"></div>
+<div class="absolute left-[7px] top-4 bottom-[-24px] w-[2px] bg-outline-variant/20"></div>
+<div class="mb-1 flex justify-between items-center">
+<span class="font-label-md text-label-md text-tertiary">Congestion Alert</span>
+<span class="font-mono-label text-mono-label text-outline">10:15 AM</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">Flow rate dropped below 20% optimal on Diagonal Ave.</p>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative pl-6">
+<div class="absolute left-1 top-1.5 w-2 h-2 rounded-full bg-secondary z-10"></div>
+<div class="absolute left-[7px] top-4 bottom-[-24px] w-[2px] bg-outline-variant/20"></div>
+<div class="mb-1 flex justify-between items-center">
+<span class="font-label-md text-label-md text-secondary">Routine Update</span>
+<span class="font-mono-label text-mono-label text-outline">09:30 AM</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Scheduled light cycle sync completed successfully for Zone 3.</p>
+</div>
+<!-- Timeline Item 4 -->
+<div class="relative pl-6">
+<div class="absolute left-1 top-1.5 w-2 h-2 rounded-full bg-tertiary ring-4 ring-tertiary/20 z-10"></div>
+<div class="mb-1 flex justify-between items-center">
+<span class="font-label-md text-label-md text-tertiary">Sensor Disconnect</span>
+<span class="font-mono-label text-mono-label text-outline">08:45 AM</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">Induction loop sensor #882 disconnected temporarily.</p>
+</div>
+</div>
+</section>
+<!-- Incident List (Full width below) -->
+<section class="xl:col-span-12 bg-surface-container border border-outline-variant/20 rounded-xl overflow-hidden flex flex-col">
+<div class="p-4 border-b border-outline-variant/20 flex justify-between items-center bg-surface-container-low/50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant">list_alt</span>
+<h3 class="font-title-lg text-title-lg text-on-background">Active Incident Queue</h3>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="bg-surface-dim border border-outline-variant/40 rounded-lg pl-10 pr-4 py-1.5 text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary w-64 placeholder-on-surface-variant transition-all" placeholder="Filter incidents..." type="text"/>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/20 bg-surface-container-highest/30">
+<th class="p-4 font-label-md text-label-md text-on-surface-variant font-medium">ID</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant font-medium">Severity</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant font-medium">Type</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant font-medium">Location</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant font-medium">Duration</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant font-medium">Status</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant font-medium text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1: Critical -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="p-4 font-mono-label text-mono-label text-on-surface">INC-9921</td>
+<td class="p-4">
+<div class="inline-flex items-center gap-2 bg-error-container/10 border border-error/20 px-2.5 py-1 rounded-md">
+<div class="w-1.5 h-1.5 rounded-full bg-error"></div>
+<span class="font-label-md text-label-md text-error">Critical</span>
+</div>
+</td>
+<td class="p-4 font-body-md text-body-md text-on-surface">Controller Failure</td>
+<td class="p-4 font-body-md text-body-md text-on-surface-variant">Gran Via / Balmes</td>
+<td class="p-4 font-mono-label text-mono-label text-on-surface-variant">0h 14m</td>
+<td class="p-4 font-body-md text-body-md text-on-surface">Dispatching Crew</td>
+<td class="p-4 text-right">
+<button class="text-primary hover:text-primary-container font-label-md text-label-md opacity-0 group-hover:opacity-100 transition-opacity">View Details</button>
+</td>
+</tr>
+<!-- Row 2: High -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="p-4 font-mono-label text-mono-label text-on-surface">INC-9920</td>
+<td class="p-4">
+<div class="inline-flex items-center gap-2 bg-tertiary-container/10 border border-tertiary/20 px-2.5 py-1 rounded-md">
+<div class="w-1.5 h-1.5 rounded-full bg-tertiary"></div>
+<span class="font-label-md text-label-md text-tertiary">High</span>
+</div>
+</td>
+<td class="p-4 font-body-md text-body-md text-on-surface">Severe Congestion</td>
+<td class="p-4 font-body-md text-body-md text-on-surface-variant">Diagonal Ave North</td>
+<td class="p-4 font-mono-label text-mono-label text-on-surface-variant">1h 05m</td>
+<td class="p-4 font-body-md text-body-md text-on-surface">Monitoring</td>
+<td class="p-4 text-right">
+<button class="text-primary hover:text-primary-container font-label-md text-label-md opacity-0 group-hover:opacity-100 transition-opacity">View Details</button>
+</td>
+</tr>
+<!-- Row 3: Medium -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="p-4 font-mono-label text-mono-label text-on-surface">INC-9918</td>
+<td class="p-4">
+<div class="inline-flex items-center gap-2 bg-secondary-container/10 border border-secondary/20 px-2.5 py-1 rounded-md">
+<div class="w-1.5 h-1.5 rounded-full bg-secondary"></div>
+<span class="font-label-md text-label-md text-secondary">Medium</span>
+</div>
+</td>
+<td class="p-4 font-body-md text-body-md text-on-surface">Sensor Anomaly</td>
+<td class="p-4 font-body-md text-body-md text-on-surface-variant">Node BCN-SE-12</td>
+<td class="p-4 font-mono-label text-mono-label text-on-surface-variant">2h 30m</td>
+<td class="p-4 font-body-md text-body-md text-on-surface">Logged</td>
+<td class="p-4 text-right">
+<button class="text-primary hover:text-primary-container font-label-md text-label-md opacity-0 group-hover:opacity-100 transition-opacity">View Details</button>
+</td>
+</tr>
+<!-- Row 4: High -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="p-4 font-mono-label text-mono-label text-on-surface">INC-9915</td>
+<td class="p-4">
+<div class="inline-flex items-center gap-2 bg-tertiary-container/10 border border-tertiary/20 px-2.5 py-1 rounded-md">
+<div class="w-1.5 h-1.5 rounded-full bg-tertiary"></div>
+<span class="font-label-md text-label-md text-tertiary">High</span>
+</div>
+</td>
+<td class="p-4 font-body-md text-body-md text-on-surface">Pedestrian Button Stuck</td>
+<td class="p-4 font-body-md text-body-md text-on-surface-variant">Passeig de Gràcia</td>
+<td class="p-4 font-mono-label text-mono-label text-on-surface-variant">3h 10m</td>
+<td class="p-4 font-body-md text-body-md text-on-surface">Scheduled Repair</td>
+<td class="p-4 text-right">
+<button class="text-primary hover:text-primary-container font-label-md text-label-md opacity-0 group-hover:opacity-100 transition-opacity">View Details</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Bottom Spacing -->
+<div class="h-12"></div>
+</main>
+</div>
+</body></html>

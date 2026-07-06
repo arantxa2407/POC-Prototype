@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Barcelona Control - Traffic Lights</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#3323cc",
+                        "inverse-on-surface": "#302f39",
+                        "on-primary": "#1d00a5",
+                        "secondary-fixed-dim": "#89ceff",
+                        "secondary-container": "#00a2e6",
+                        "surface-tint": "#c3c0ff",
+                        "surface": "#13121b",
+                        "secondary-fixed": "#c9e6ff",
+                        "on-tertiary-fixed": "#351000",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-dim": "#13121b",
+                        "on-secondary-fixed": "#001e2f",
+                        "surface-container-lowest": "#0e0d16",
+                        "on-error": "#690005",
+                        "inverse-primary": "#4d44e3",
+                        "primary-fixed": "#e2dfff",
+                        "background": "#13121b",
+                        "surface-container-low": "#1b1b24",
+                        "surface-container": "#1f1f28",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "surface-variant": "#35343e",
+                        "on-background": "#e4e1ee",
+                        "error": "#ffb4ab",
+                        "tertiary": "#ffb695",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-container": "#a44100",
+                        "primary": "#c3c0ff",
+                        "surface-container-high": "#2a2933",
+                        "surface-container-highest": "#35343e",
+                        "inverse-surface": "#e4e1ee",
+                        "primary-container": "#4f46e5",
+                        "outline": "#918fa1",
+                        "secondary": "#89ceff",
+                        "on-surface": "#e4e1ee",
+                        "on-surface-variant": "#c7c4d8",
+                        "on-secondary-container": "#00344e",
+                        "surface-bright": "#393842",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "outline-variant": "#464555",
+                        "on-secondary": "#00344d",
+                        "on-primary-container": "#dad7ff",
+                        "tertiary-fixed": "#ffdbcc",
+                        "on-tertiary": "#571f00",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#004c6e",
+                        "on-tertiary-container": "#ffd2be"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "margin-desktop": "32px",
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "mono-label": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "mono-label": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-panel {
+            background: rgba(42, 41, 51, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(199, 196, 216, 0.1);
+        }
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+        }
+        .status-dot.operational { background-color: #10b981; box-shadow: 0 0 8px #10b981; }
+        .status-dot.warning { background-color: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
+        .status-dot.fault { background-color: #ef4444; box-shadow: 0 0 8px #ef4444; }
+        .status-dot.offline { background-color: #6b7280; box-shadow: 0 0 8px #6b7280; }
+        
+        .phase-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .phase-green { background-color: #10b981; box-shadow: 0 0 12px #10b981; }
+        .phase-yellow { background-color: #f59e0b; box-shadow: 0 0 12px #f59e0b; }
+        .phase-red { background-color: #ef4444; box-shadow: 0 0 12px #ef4444; }
+        
+        /* Custom Scrollbar for dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(27, 27, 36, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(145, 143, 161, 0.3);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(145, 143, 161, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-background dark:bg-background border-b border-outline-variant/20 bg-background/80 backdrop-blur-md">
+<div class="flex items-center gap-4">
+<span class="text-title-lg font-title-lg text-on-background dark:text-on-background tracking-tight">Traffic Light Monitoring</span>
+</div>
+<div class="flex-1 max-w-md mx-8">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant/30 rounded-lg py-2 pl-10 pr-4 text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Search nodes, streets, districts..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-label-md font-label-md text-on-surface-variant mr-2 hidden md:block">Barcelona Smart City</span>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors duration-150 rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined">schedule</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors duration-150 rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined">contrast</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-container overflow-hidden border border-outline-variant/30">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a network operations engineer in a high-tech control room environment, dramatic dark mode lighting with blue screen reflections on their face, cybernetic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACjFOwuCqSZ0Zm-xZV1AxeDaeNTqhX9LloETCbJ63MwgVSexf7cDSGVuWmOGPOc-X60JdePNv3qLLFKdTJAxh6mdZ7wHs2rUckeLPdiGjvS2H1m2EyHVOsu4Kr92mUmdfg7nd90tbfCq8UhtLz92j_wcMY0wtUewzDkrJIP2ML2w8u5OJSqZSqJnGKw9EeWUYXnW3gnr5es_IUEDK7iBkh9knQ4J-vwXnWqwjmneZ7BCADRl35NmG7jedMXZxdIEdFwnl-fYHZUA"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 flex flex-col p-4 gap-2 bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant/20 z-40 hidden md:flex">
+<div class="mb-6 px-2">
+<h2 class="font-title-lg text-title-lg text-primary">Barcelona Control</h2>
+<p class="text-label-md font-label-md text-on-surface-variant mt-1">BCN-CEN-01</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-150 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary-container rounded-lg font-semibold hover:bg-surface-container-high transition-all duration-150 group scale-95 origin-left" href="#">
+<span class="material-symbols-outlined text-[20px]">traffic</span>
+<span class="font-label-md text-label-md">Traffic Lights</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-150 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">warning</span>
+<span class="font-label-md text-label-md">Incidents</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-150 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">build</span>
+<span class="font-label-md text-label-md">Maintenance</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-150 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">analytics</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-150 rounded-lg group mt-auto" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="pt-[88px] md:pl-[288px] pr-gutter pb-gutter min-h-screen">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">Traffic Light Nodes</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Real-time observability of Barcelona's traffic infrastructure. 1,432 active nodes across 10 districts.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 border border-outline-variant/50 rounded-lg font-label-md text-label-md text-on-surface hover:bg-surface-container-high transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                    Export CSV
+                </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary/90 transition-colors flex items-center gap-2 shadow-[0_0_15px_rgba(195,192,255,0.2)]">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    Register Node
+                </button>
+</div>
+</div>
+<div class="flex flex-col lg:flex-row gap-6">
+<!-- Filter Sidebar -->
+<div class="w-full lg:w-64 flex-shrink-0 flex flex-col gap-6">
+<!-- Status Filter -->
+<div class="bg-surface-container rounded-xl p-5 border border-outline-variant/10">
+<h3 class="font-title-lg text-title-lg text-on-surface mb-4">Status</h3>
+<div class="flex flex-col gap-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-4 h-4 rounded bg-surface-container-low border-outline-variant/50 text-primary focus:ring-primary/50 focus:ring-offset-background" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors flex items-center gap-2">
+<span class="status-dot operational"></span> Operational (1,380)
+                            </span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-4 h-4 rounded bg-surface-container-low border-outline-variant/50 text-primary focus:ring-primary/50 focus:ring-offset-background" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors flex items-center gap-2">
+<span class="status-dot warning"></span> Warning (42)
+                            </span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-4 h-4 rounded bg-surface-container-low border-outline-variant/50 text-primary focus:ring-primary/50 focus:ring-offset-background" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors flex items-center gap-2">
+<span class="status-dot fault"></span> Fault (8)
+                            </span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-4 h-4 rounded bg-surface-container-low border-outline-variant/50 text-primary focus:ring-primary/50 focus:ring-offset-background" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-surface transition-colors flex items-center gap-2">
+<span class="status-dot offline"></span> Offline (2)
+                            </span>
+</label>
+</div>
+</div>
+<!-- District Filter -->
+<div class="bg-surface-container rounded-xl p-5 border border-outline-variant/10">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-title-lg text-title-lg text-on-surface">District</h3>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] cursor-pointer">filter_list</span>
+</div>
+<select class="w-full bg-surface-container-low border border-outline-variant/30 rounded-lg py-2 px-3 text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+<option>All Districts</option>
+<option>Eixample</option>
+<option>Ciutat Vella</option>
+<option>Gràcia</option>
+<option>Les Corts</option>
+<option>Sarrià-Sant Gervasi</option>
+</select>
+</div>
+<!-- Street Search -->
+<div class="bg-surface-container rounded-xl p-5 border border-outline-variant/10">
+<h3 class="font-title-lg text-title-lg text-on-surface mb-4">Street</h3>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant/30 rounded-lg py-2 pl-9 pr-3 text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" placeholder="e.g. Gran Via" type="text"/>
+</div>
+</div>
+</div>
+<!-- Data Table Container -->
+<div class="flex-1 bg-surface-container rounded-xl border border-outline-variant/10 overflow-hidden flex flex-col shadow-lg shadow-black/20">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/20 bg-surface-container-low/50">
+<th class="py-4 px-6 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Node ID</th>
+<th class="py-4 px-6 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Location</th>
+<th class="py-4 px-6 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="py-4 px-6 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Phase</th>
+<th class="py-4 px-6 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Last Sync</th>
+<th class="py-4 px-6 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<tr class="hover:bg-primary/5 transition-colors group cursor-pointer">
+<td class="py-4 px-6">
+<div class="font-mono-label text-mono-label text-on-surface">TL-EIX-1042</div>
+<div class="text-[10px] text-on-surface-variant mt-1">H/W: V4.2</div>
+</td>
+<td class="py-4 px-6">
+<div class="font-body-md text-body-md text-on-surface">Gran Via / Passeig de Gràcia</div>
+<div class="font-label-md text-label-md text-on-surface-variant mt-1">Eixample</div>
+</td>
+<td class="py-4 px-6">
+<div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+<span class="status-dot operational"></span>
+<span class="font-label-md text-label-md text-emerald-400">Operational</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<span class="phase-indicator phase-green"></span>
+<span class="font-mono-label text-mono-label text-on-surface">P1: NS Flow</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="font-body-md text-body-md text-on-surface">2s ago</div>
+<div class="font-label-md text-label-md text-on-surface-variant mt-1">Latency: 12ms</div>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="p-1.5 text-on-surface-variant hover:text-primary transition-colors rounded opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 (Warning) -->
+<tr class="hover:bg-primary/5 transition-colors group cursor-pointer bg-amber-500/5">
+<td class="py-4 px-6">
+<div class="font-mono-label text-mono-label text-on-surface">TL-CV-0891</div>
+<div class="text-[10px] text-on-surface-variant mt-1">H/W: V3.8</div>
+</td>
+<td class="py-4 px-6">
+<div class="font-body-md text-body-md text-on-surface">Via Laietana / Jaume I</div>
+<div class="font-label-md text-label-md text-on-surface-variant mt-1">Ciutat Vella</div>
+</td>
+<td class="py-4 px-6">
+<div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20">
+<span class="status-dot warning"></span>
+<span class="font-label-md text-label-md text-amber-400">Cam Sensor Degraded</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<span class="phase-indicator phase-red"></span>
+<span class="font-mono-label text-mono-label text-on-surface">P3: Pedestrian</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="font-body-md text-body-md text-on-surface">1s ago</div>
+<div class="font-label-md text-label-md text-amber-400 mt-1">Latency: 145ms</div>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="p-1.5 text-on-surface-variant hover:text-primary transition-colors rounded opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-primary/5 transition-colors group cursor-pointer">
+<td class="py-4 px-6">
+<div class="font-mono-label text-mono-label text-on-surface">TL-SNT-2105</div>
+<div class="text-[10px] text-on-surface-variant mt-1">H/W: V4.5</div>
+</td>
+<td class="py-4 px-6">
+<div class="font-body-md text-body-md text-on-surface">Carrer de Sants / Creu Coberta</div>
+<div class="font-label-md text-label-md text-on-surface-variant mt-1">Sants-Montjuïc</div>
+</td>
+<td class="py-4 px-6">
+<div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+<span class="status-dot operational"></span>
+<span class="font-label-md text-label-md text-emerald-400">Operational</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<span class="phase-indicator phase-yellow"></span>
+<span class="font-mono-label text-mono-label text-on-surface">P1: Transit</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="font-body-md text-body-md text-on-surface">4s ago</div>
+<div class="font-label-md text-label-md text-on-surface-variant mt-1">Latency: 18ms</div>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="p-1.5 text-on-surface-variant hover:text-primary transition-colors rounded opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 (Fault) -->
+<tr class="hover:bg-primary/5 transition-colors group cursor-pointer bg-red-500/5">
+<td class="py-4 px-6">
+<div class="font-mono-label text-mono-label text-on-surface">TL-EIX-1155</div>
+<div class="text-[10px] text-on-surface-variant mt-1">H/W: V4.0</div>
+</td>
+<td class="py-4 px-6">
+<div class="font-body-md text-body-md text-on-surface">Carrer d'Aragó / Muntaner</div>
+<div class="font-label-md text-label-md text-on-surface-variant mt-1">Eixample</div>
+</td>
+<td class="py-4 px-6">
+<div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-red-500/10 border border-red-500/20">
+<span class="status-dot fault"></span>
+<span class="font-label-md text-label-md text-red-400">Controller Fault</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<span class="phase-indicator bg-amber-500 animate-pulse shadow-[0_0_15px_#f59e0b]"></span>
+<span class="font-mono-label text-mono-label text-on-surface">Flashing Yellow</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="font-body-md text-body-md text-on-surface">12s ago</div>
+<div class="font-label-md text-label-md text-on-surface-variant mt-1">Latency: --</div>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="p-1.5 text-on-surface-variant hover:text-primary transition-colors rounded opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-primary/5 transition-colors group cursor-pointer">
+<td class="py-4 px-6">
+<div class="font-mono-label text-mono-label text-on-surface">TL-GRC-0422</div>
+<div class="text-[10px] text-on-surface-variant mt-1">H/W: V4.2</div>
+</td>
+<td class="py-4 px-6">
+<div class="font-body-md text-body-md text-on-surface">Travessera de Gràcia / Balmes</div>
+<div class="font-label-md text-label-md text-on-surface-variant mt-1">Gràcia</div>
+</td>
+<td class="py-4 px-6">
+<div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+<span class="status-dot operational"></span>
+<span class="font-label-md text-label-md text-emerald-400">Operational</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<span class="phase-indicator phase-green"></span>
+<span class="font-mono-label text-mono-label text-on-surface">P2: EW Flow</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="font-body-md text-body-md text-on-surface">1s ago</div>
+<div class="font-label-md text-label-md text-on-surface-variant mt-1">Latency: 11ms</div>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="p-1.5 text-on-surface-variant hover:text-primary transition-colors rounded opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="border-t border-outline-variant/20 bg-surface-container-low/30 p-4 flex items-center justify-between mt-auto">
+<div class="font-label-md text-label-md text-on-surface-variant">
+                        Showing 1 to 5 of 1,432 entries
+                    </div>
+<div class="flex gap-2">
+<button class="p-1.5 rounded bg-surface-container border border-outline-variant/30 text-on-surface-variant hover:text-on-surface disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center">1</button>
+<button class="w-8 h-8 rounded bg-surface-container border border-outline-variant/30 text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors flex items-center justify-center">2</button>
+<button class="w-8 h-8 rounded bg-surface-container border border-outline-variant/30 text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors flex items-center justify-center">3</button>
+<span class="w-8 h-8 flex items-center justify-center text-on-surface-variant">...</span>
+<button class="p-1.5 rounded bg-surface-container border border-outline-variant/30 text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

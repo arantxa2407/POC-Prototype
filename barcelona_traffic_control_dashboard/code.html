@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Traffic Light Monitoring Dashboard - Barcelona Smart City</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#a44100",
+                      "on-secondary": "#00344d",
+                      "on-secondary-container": "#00344e",
+                      "on-tertiary-container": "#ffd2be",
+                      "on-secondary-fixed": "#001e2f",
+                      "outline-variant": "#464555",
+                      "on-error": "#690005",
+                      "error-container": "#93000a",
+                      "error": "#ffb4ab",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "surface-container-lowest": "#0e0d16",
+                      "tertiary-fixed": "#ffdbcc",
+                      "outline": "#918fa1",
+                      "surface-tint": "#c3c0ff",
+                      "primary": "#c3c0ff",
+                      "secondary-fixed-dim": "#89ceff",
+                      "on-primary-container": "#dad7ff",
+                      "background": "#13121b",
+                      "on-error-container": "#ffdad6",
+                      "inverse-surface": "#e4e1ee",
+                      "on-tertiary": "#571f00",
+                      "on-background": "#e4e1ee",
+                      "secondary": "#89ceff",
+                      "on-tertiary-fixed-variant": "#7b2f00",
+                      "surface-container-high": "#2a2933",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "surface-bright": "#393842",
+                      "tertiary": "#ffb695",
+                      "tertiary-fixed-dim": "#ffb695",
+                      "surface-variant": "#35343e",
+                      "surface-container-highest": "#35343e",
+                      "inverse-primary": "#4d44e3",
+                      "surface-container-low": "#1b1b24",
+                      "surface-dim": "#13121b",
+                      "surface": "#13121b",
+                      "secondary-fixed": "#c9e6ff",
+                      "on-primary-fixed": "#0f0069",
+                      "on-tertiary-fixed": "#351000",
+                      "on-surface-variant": "#c7c4d8",
+                      "inverse-on-surface": "#302f39",
+                      "primary-container": "#4f46e5",
+                      "surface-container": "#1f1f28",
+                      "on-primary": "#1d00a5",
+                      "on-secondary-fixed-variant": "#004c6e",
+                      "secondary-container": "#00a2e6",
+                      "on-surface": "#e4e1ee",
+                      "primary-fixed": "#e2dfff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1440px",
+                      "margin-desktop": "32px",
+                      "margin-mobile": "16px",
+                      "base": "4px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "title-lg": [
+                              "Inter"
+                      ],
+                      "mono-label": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "title-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "mono-label": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .kpi-gradient { background: linear-gradient(180deg, rgba(195, 192, 255, 0.05) 0%, rgba(195, 192, 255, 0) 100%); }
+        .glass-panel { background: rgba(27, 27, 36, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(199, 196, 216, 0.1); }
+        .circular-progress { width: 80px; height: 80px; border-radius: 50%; background: conic-gradient(#4f46e5 96%, #35343e 0); display: flex; align-items: center; justify-content: center; position: relative; }
+        .circular-progress::before { content: ""; position: absolute; width: 64px; height: 64px; background-color: #1b1b24; border-radius: 50%; }
+        
+        /* Status Badges - Soft Style */
+        .status-badge-soft { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 9999px; font-size: 12px; font-weight: 500; }
+        .status-badge-soft::before { content: ""; display: block; width: 6px; height: 6px; border-radius: 50%; }
+        
+        .status-op { background-color: rgba(16, 185, 129, 0.1); color: #34d399; }
+        .status-op::before { background-color: #10b981; box-shadow: 0 0 8px #10b981; }
+        
+        .status-warn { background-color: rgba(245, 158, 11, 0.1); color: #fbbf24; }
+        .status-warn::before { background-color: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
+        
+        .status-fault { background-color: rgba(239, 68, 68, 0.1); color: #f87171; }
+        .status-fault::before { background-color: #ef4444; box-shadow: 0 0 8px #ef4444; }
+        
+        .status-maint { background-color: rgba(59, 130, 246, 0.1); color: #60a5fa; }
+        .status-maint::before { background-color: #3b82f6; box-shadow: 0 0 8px #3b82f6; }
+
+        .status-off { background-color: rgba(156, 163, 175, 0.1); color: #9ca3af; }
+        .status-off::before { background-color: #9ca3af; }
+
+        /* Traffic Light Visual Indicator */
+        .tl-indicator { display: flex; gap: 2px; padding: 2px; background: #0e0d16; border-radius: 12px; width: fit-content; border: 1px solid #35343e; }
+        .tl-light { width: 10px; height: 10px; border-radius: 50%; background: #35343e; opacity: 0.3; }
+        .tl-light.active { opacity: 1; box-shadow: 0 0 6px currentColor; }
+        .tl-red { color: #ef4444; background: #ef4444; }
+        .tl-yellow { color: #f59e0b; background: #f59e0b; }
+        .tl-green { color: #10b981; background: #10b981; }
+
+        /* Custom Scrollbar for Main Content */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #35343e; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #464555; }
+        
+        /* Table Row Hover - Tonal Layer */
+        .data-row:hover { background-color: rgba(195, 192, 255, 0.05); }
+
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col antialiased">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-background dark:bg-background border-b border-outline-variant/20 bg-background/80 backdrop-blur-md">
+<div class="flex items-center gap-4">
+<span class="text-title-lg font-title-lg text-on-background dark:text-on-background tracking-tight font-bold">Traffic Light Monitoring</span>
+</div>
+<!-- Search Bar (on_left configuration) -->
+<div class="flex-1 max-w-md mx-8">
+<div class="relative relative flex items-center w-full h-10 rounded-lg focus-within:ring-2 focus-within:ring-primary bg-surface-container-low border border-outline-variant/30 overflow-hidden">
+<div class="grid place-items-center h-full w-12 text-on-surface-variant">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">search</span>
+</div>
+<input class="peer h-full w-full outline-none text-body-md text-on-background pr-2 bg-transparent placeholder-on-surface-variant/50 border-none focus:ring-0" id="search" placeholder="Search by Node ID, Street..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<span class="text-label-md font-label-md text-on-surface-variant hidden md:block">Barcelona Smart City</span>
+<div class="flex items-center gap-2 text-primary dark:text-primary">
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors duration-150 text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined">schedule</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors duration-150 text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined">contrast</span>
+</button>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant/30 flex items-center justify-center">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a smart city network operator in a futuristic control room setting. Cool blue lighting. Corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsX-LkoKVAeERVBlkqw07WcrbdbVWs9mOoGwS-6PTpznGk2YAjrm_ITxk0CiiMBVpZKQzCiRD4ORn2qB6IkxBIG_ey-jZlQKsFuLEiuWRTRDTQ9SIZqZm-b_o5NaO8FF1fB5aIFVvTLjGuv-XeOQ6mu_P0hX0BccHMoUq39ODgki7PxUOLxrv23PkWMr87T966SMuirGoGE8ueYErIaJTbz4Zf9zz8dCjD-QwmJzRKhwx8D8QGgPq0c5-bpNXyuawmKI3PSb_7tA"/>
+</div>
+</div>
+</header>
+<!-- Main Layout Container -->
+<div class="flex flex-1 pt-16 h-screen overflow-hidden">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 flex flex-col p-4 gap-2 bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant/20 z-40 hidden md:flex shrink-0">
+<div class="px-3 pb-6 pt-2">
+<h2 class="font-title-lg text-title-lg text-primary font-bold">Barcelona Control</h2>
+<p class="font-mono-label text-mono-label text-on-surface-variant/70 mt-1 uppercase tracking-wider">BCN-CEN-01</p>
+</div>
+<ul class="flex flex-col gap-1 w-full flex-1">
+<!-- Dashboard (Active) -->
+<li>
+<a class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary-container rounded-lg font-semibold hover:bg-surface-container-high transition-all duration-150 opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+</li>
+<!-- Traffic Lights -->
+<li>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface font-medium hover:bg-surface-container-high transition-all duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined">traffic</span>
+<span class="font-label-md text-label-md">Traffic Lights</span>
+</a>
+</li>
+<!-- Incidents -->
+<li>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface font-medium hover:bg-surface-container-high transition-all duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined">warning</span>
+<span class="font-label-md text-label-md">Incidents</span>
+</a>
+</li>
+<!-- Maintenance -->
+<li>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface font-medium hover:bg-surface-container-high transition-all duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined">build</span>
+<span class="font-label-md text-label-md">Maintenance</span>
+</a>
+</li>
+<!-- Analytics -->
+<li>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface font-medium hover:bg-surface-container-high transition-all duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+</li>
+<!-- Spacer -->
+<li class="flex-1"></li>
+<!-- Settings -->
+<li>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface font-medium hover:bg-surface-container-high transition-all duration-150 rounded-lg border-t border-outline-variant/10 mt-4 pt-4" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</li>
+</ul>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 bg-background overflow-y-auto p-margin-mobile md:p-margin-desktop space-y-gutter relative">
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-6">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-background">Dashboard Overview</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Real-time status of Barcelona traffic infrastructure.</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface-container-high border border-outline-variant/30 hover:bg-surface-container-highest text-on-surface px-4 py-2 rounded-lg font-label-md text-label-md transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span> Export Report
+                    </button>
+<button class="bg-primary-container hover:bg-inverse-primary text-on-primary-container px-4 py-2 rounded-lg font-label-md text-label-md transition-colors flex items-center gap-2 shadow-[0_4px_8px_rgba(79,70,229,0.2)]">
+<span class="material-symbols-outlined text-[18px]">add</span> Add Node
+                    </button>
+</div>
+</div>
+<!-- Bento Grid: Top Section (KPIs & Health) -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- KPI Cards Panel (Spans 8 cols) -->
+<div class="md:col-span-8 grid grid-cols-2 md:grid-cols-3 gap-4">
+<!-- Total -->
+<div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant/20 kpi-gradient relative overflow-hidden flex flex-col justify-between h-28">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Total Nodes</span>
+<span class="material-symbols-outlined text-outline-variant">traffic</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-background">1,420</div>
+</div>
+<!-- Operational -->
+<div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant/20 kpi-gradient relative overflow-hidden flex flex-col justify-between h-28 border-b-2 border-b-[#10b981]/50">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Operational</span>
+<span class="material-symbols-outlined text-[#10b981]">check_circle</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-background">1,365</div>
+</div>
+<!-- Warning -->
+<div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant/20 kpi-gradient relative overflow-hidden flex flex-col justify-between h-28 border-b-2 border-b-[#f59e0b]/50">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Warning</span>
+<span class="material-symbols-outlined text-[#f59e0b]">warning</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-background">22</div>
+</div>
+<!-- Fault -->
+<div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant/20 kpi-gradient relative overflow-hidden flex flex-col justify-between h-28 border-b-2 border-b-[#ef4444]/50">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Fault</span>
+<span class="material-symbols-outlined text-[#ef4444]">error</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-background">8</div>
+</div>
+<!-- Offline -->
+<div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant/20 kpi-gradient relative overflow-hidden flex flex-col justify-between h-28 border-b-2 border-b-gray-500/50">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Offline</span>
+<span class="material-symbols-outlined text-gray-400">cloud_off</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-background">15</div>
+</div>
+<!-- Maintenance -->
+<div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant/20 kpi-gradient relative overflow-hidden flex flex-col justify-between h-28 border-b-2 border-b-[#3b82f6]/50">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Maintenance</span>
+<span class="material-symbols-outlined text-[#3b82f6]">build_circle</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-background">10</div>
+</div>
+</div>
+<!-- System Health & Response Time (Spans 4 cols) -->
+<div class="md:col-span-4 flex flex-col gap-4">
+<!-- Health -->
+<div class="bg-surface-container-low rounded-xl p-6 border border-outline-variant/20 flex-1 flex items-center gap-6">
+<div class="circular-progress">
+<span class="relative z-10 font-headline-md text-headline-md text-primary font-bold">96%</span>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-background">System Health</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Overall infrastructure status is nominal.</p>
+</div>
+</div>
+<!-- Response Time -->
+<div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant/20 flex justify-between items-center h-20">
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider block">Avg Response Time</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-headline-lg text-headline-lg text-on-background">45</span>
+<span class="font-body-md text-body-md text-on-surface-variant">ms</span>
+</div>
+</div>
+<div class="h-10 w-24 opacity-50">
+<!-- Simple inline sparkline svg -->
+<svg class="w-full h-full stroke-primary fill-none stroke-2" viewbox="0 0 100 30">
+<path d="M0 20 Q 10 10, 20 20 T 40 20 T 60 15 T 80 25 T 100 10" stroke-linecap="round"></path>
+</svg>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Data Section (Filter + Table) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter items-start">
+<!-- Filter Panel -->
+<div class="xl:col-span-3 bg-surface-container-low rounded-xl p-5 border border-outline-variant/20 sticky top-20">
+<div class="flex justify-between items-center mb-4 pb-4 border-b border-outline-variant/20">
+<h3 class="font-title-lg text-title-lg text-on-background flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">filter_alt</span> Filters
+                        </h3>
+<button class="text-primary font-label-md text-label-md hover:underline">Reset</button>
+</div>
+<div class="space-y-5">
+<!-- Search Box -->
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-2">Refine Search</label>
+<input class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-3 py-2 text-body-md text-on-background focus:ring-2 focus:ring-primary focus:border-transparent placeholder:text-on-surface-variant/50" placeholder="Street name or Node ID" type="text"/>
+</div>
+<!-- Status Filter -->
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-2">Status</label>
+<div class="space-y-2">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="form-checkbox bg-surface-container-highest border-outline-variant/50 rounded text-primary focus:ring-primary focus:ring-offset-background" type="checkbox"/>
+<span class="status-badge-soft status-op group-hover:bg-opacity-20 transition-colors">Operational</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="form-checkbox bg-surface-container-highest border-outline-variant/50 rounded text-primary focus:ring-primary focus:ring-offset-background" type="checkbox"/>
+<span class="status-badge-soft status-warn group-hover:bg-opacity-20 transition-colors">Warning</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="form-checkbox bg-surface-container-highest border-outline-variant/50 rounded text-primary focus:ring-primary focus:ring-offset-background" type="checkbox"/>
+<span class="status-badge-soft status-fault group-hover:bg-opacity-20 transition-colors">Fault</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="form-checkbox bg-surface-container-highest border-outline-variant/50 rounded text-primary focus:ring-primary focus:ring-offset-background" type="checkbox"/>
+<span class="status-badge-soft status-off group-hover:bg-opacity-20 transition-colors">Offline</span>
+</label>
+</div>
+</div>
+<!-- District Filter -->
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-2">District</label>
+<select class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-lg px-3 py-2 text-body-md text-on-background focus:ring-2 focus:ring-primary focus:border-transparent appearance-none">
+<option>All Districts</option>
+<option>Eixample</option>
+<option>Gràcia</option>
+<option>Ciutat Vella</option>
+<option>Sant Martí</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Main Data Table Panel -->
+<div class="xl:col-span-9 bg-surface-container-low rounded-xl border border-outline-variant/20 overflow-hidden flex flex-col shadow-[0_4px_24px_rgba(0,0,0,0.2)]">
+<div class="px-6 py-4 border-b border-outline-variant/20 flex justify-between items-center bg-surface-container-low">
+<h2 class="font-title-lg text-title-lg text-on-background">Live Nodes</h2>
+<span class="font-mono-label text-mono-label text-on-surface-variant bg-surface-container-highest px-2 py-1 rounded">Showing 1-10 of 1,420</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-highest/50 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant/20">
+<th class="px-6 py-3 font-medium">Node ID</th>
+<th class="px-6 py-3 font-medium">Location</th>
+<th class="px-6 py-3 font-medium">Status</th>
+<th class="px-6 py-3 font-medium">Current Phase</th>
+<th class="px-6 py-3 font-medium">Last Updated</th>
+<th class="px-6 py-3 font-medium text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md divide-y divide-outline-variant/10">
+<!-- Row 1 (Operational) -->
+<tr class="data-row transition-colors group">
+<td class="px-6 py-4 font-mono-label text-mono-label text-on-background font-medium">TL-BCN-EIX-014</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-on-background font-medium">Avinguda Diagonal / Passeig de Gràcia</span>
+<div class="relative group/tooltip cursor-help">
+<span class="material-symbols-outlined text-[16px] text-outline hover:text-primary transition-colors">info</span>
+<!-- Tooltip -->
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max px-3 py-2 bg-surface-container-highest text-on-surface rounded-lg shadow-lg text-xs opacity-0 group-hover/tooltip:opacity-100 transition-opacity pointer-events-none z-50 border border-outline-variant/20 glass-panel">
+<div class="font-semibold mb-1">Intersection Details</div>
+<div class="font-mono-label text-outline-variant">41.3977° N, 2.1611° E</div>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4"><span class="status-badge-soft status-op">Operational</span></td>
+<td class="px-6 py-4">
+<div class="tl-indicator">
+<div class="tl-light tl-red"></div>
+<div class="tl-light tl-yellow"></div>
+<div class="tl-light tl-green active"></div>
+</div>
+</td>
+<td class="px-6 py-4 text-on-surface-variant font-mono-label">12s ago</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-60 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 rounded hover:bg-surface-container-highest text-on-surface-variant hover:text-primary transition-colors" title="View History">
+<span class="material-symbols-outlined text-[20px]">history</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-container-highest text-on-surface-variant hover:text-primary transition-colors" title="Diagnostics">
+<span class="material-symbols-outlined text-[20px]">troubleshoot</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 (Warning) -->
+<tr class="data-row transition-colors group">
+<td class="px-6 py-4 font-mono-label text-mono-label text-on-background font-medium">TL-BCN-SAN-082</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-on-background font-medium">Carrer d'Aragó / Carrer de València</span>
+<div class="relative group/tooltip cursor-help">
+<span class="material-symbols-outlined text-[16px] text-outline hover:text-primary transition-colors">info</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4"><span class="status-badge-soft status-warn">Warning - High Latency</span></td>
+<td class="px-6 py-4">
+<div class="tl-indicator">
+<div class="tl-light tl-red"></div>
+<div class="tl-light tl-yellow active"></div>
+<div class="tl-light tl-green"></div>
+</div>
+</td>
+<td class="px-6 py-4 text-on-surface-variant font-mono-label">45s ago</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-60 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 rounded hover:bg-surface-container-highest text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">history</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-container-highest text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">troubleshoot</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 (Fault - Needs Action) -->
+<tr class="data-row transition-colors group bg-error-container/5 hover:bg-error-container/10">
+<td class="px-6 py-4 font-mono-label text-mono-label text-on-background font-medium">TL-BCN-GRA-105</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-on-background font-medium">Gran de Gràcia / Travessera</span>
+<div class="relative group/tooltip cursor-help">
+<span class="material-symbols-outlined text-[16px] text-outline hover:text-primary transition-colors">info</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4"><span class="status-badge-soft status-fault">Bulb Fault</span></td>
+<td class="px-6 py-4">
+<div class="tl-indicator border-error/50">
+<div class="tl-light tl-red active animate-pulse"></div>
+<div class="tl-light tl-yellow"></div>
+<div class="tl-light tl-green"></div>
+</div>
+</td>
+<td class="px-6 py-4 text-error font-mono-label">2m ago</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-3">
+<button class="font-label-md text-label-md bg-surface-container-highest hover:bg-error-container text-error px-3 py-1.5 rounded border border-error/30 transition-colors flex items-center gap-1" onclick="document.getElementById('snackbar').classList.remove('translate-y-full', 'opacity-0'); setTimeout(() =&gt; document.getElementById('snackbar').classList.add('translate-y-full', 'opacity-0'), 3000);">
+<span class="material-symbols-outlined text-[16px]">campaign</span> Notify
+                                            </button>
+<button class="p-1.5 rounded hover:bg-surface-container-highest text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">history</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 (Maintenance) -->
+<tr class="data-row transition-colors group">
+<td class="px-6 py-4 font-mono-label text-mono-label text-on-background font-medium">TL-BCN-CVL-044</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-on-background font-medium">La Rambla / Plaça Catalunya</span>
+<div class="relative group/tooltip cursor-help">
+<span class="material-symbols-outlined text-[16px] text-outline hover:text-primary transition-colors">info</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="status-badge-soft status-maint">Scheduled Maint.</span>
+<span class="status-badge-soft status-off">Bypassed</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="tl-indicator opacity-50">
+<div class="tl-light tl-red"></div>
+<div class="tl-light tl-yellow active animate-pulse"></div>
+<div class="tl-light tl-green"></div>
+</div>
+</td>
+<td class="px-6 py-4 text-on-surface-variant font-mono-label">1hr ago</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-60 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 rounded hover:bg-surface-container-highest text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">history</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 (Operational) -->
+<tr class="data-row transition-colors group">
+<td class="px-6 py-4 font-mono-label text-mono-label text-on-background font-medium">TL-BCN-STM-210</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-on-background font-medium">Plaça de les Glòries</span>
+<div class="relative group/tooltip cursor-help">
+<span class="material-symbols-outlined text-[16px] text-outline hover:text-primary transition-colors">info</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4"><span class="status-badge-soft status-op">Operational</span></td>
+<td class="px-6 py-4">
+<div class="tl-indicator">
+<div class="tl-light tl-red active"></div>
+<div class="tl-light tl-yellow"></div>
+<div class="tl-light tl-green"></div>
+</div>
+</td>
+<td class="px-6 py-4 text-on-surface-variant font-mono-label">5s ago</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-60 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 rounded hover:bg-surface-container-highest text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">history</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-container-highest text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">troubleshoot</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-3 border-t border-outline-variant/20 bg-surface-container-lowest/50 flex justify-between items-center">
+<button class="text-on-surface-variant hover:text-primary text-sm font-medium flex items-center gap-1 transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span> Previous
+                        </button>
+<div class="flex gap-1">
+<button class="w-8 h-8 rounded bg-primary-container text-on-primary-container font-medium text-sm flex items-center justify-center">1</button>
+<button class="w-8 h-8 rounded hover:bg-surface-container-highest text-on-surface-variant font-medium text-sm flex items-center justify-center transition-colors">2</button>
+<button class="w-8 h-8 rounded hover:bg-surface-container-highest text-on-surface-variant font-medium text-sm flex items-center justify-center transition-colors">3</button>
+<span class="w-8 h-8 flex items-center justify-center text-on-surface-variant">...</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary text-sm font-medium flex items-center gap-1 transition-colors">
+                            Next <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Analytics & Map Footer Area -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter mt-gutter pb-8">
+<!-- Map Widget -->
+<div class="bg-surface-container-low rounded-xl border border-outline-variant/20 overflow-hidden flex flex-col h-80 relative">
+<div class="px-5 py-3 border-b border-outline-variant/20 bg-surface-container-low/90 backdrop-blur absolute top-0 w-full z-10 flex justify-between items-center">
+<h3 class="font-title-lg text-title-lg text-on-background">Live Map</h3>
+<div class="flex gap-2">
+<span class="w-3 h-3 rounded-full bg-[#10b981] shadow-[0_0_8px_#10b981]"></span>
+<span class="w-3 h-3 rounded-full bg-[#ef4444] shadow-[0_0_8px_#ef4444]"></span>
+</div>
+</div>
+<!-- Placeholder for Map Data -->
+<div class="w-full h-full bg-surface-container-lowest" data-location="Barcelona" style="">
+<img alt="Barcelona Map" class="w-full h-full object-cover opacity-80 mix-blend-screen" data-alt="A dark mode stylized, highly detailed vector street map of Barcelona, specifically focusing on the Eixample grid district. The map uses deep blues and blacks for streets and landmass. There are glowing neon red, green, and yellow dots scattered across intersections to represent traffic light statuses. High tech, smart city control room aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGBBVWHufuzqrFtu1ZI4jAat4rM6zcGKdVuKnaaCIVmYfgo-Mg3dyUJeyg0BSsWKzD2SCzqy_KS79cTSkpIfJnvee7e6uWeRIBeZHOuHPYqLKuVi01SsFmDKCeutq3sVEUhZeCpiuZ_8fECToaMU4D-BPoDxHsoVcrx_4a5hIRgleCaiznU0Segwoi8Crkt3a40bOQMIfKDw1obzADuvAew9yqK6dGIUpRpGVYnoiEyH2JGeLtzdrDj068zOhYkx6ePGeempSMsg"/>
+</div>
+</div>
+<!-- Charts Widget -->
+<div class="bg-surface-container-low rounded-xl border border-outline-variant/20 p-5 flex flex-col h-80">
+<h3 class="font-title-lg text-title-lg text-on-background mb-4">System Analytics</h3>
+<div class="flex-1 flex gap-6 items-center">
+<!-- Doughnut Chart Placeholder -->
+<div class="relative w-40 h-40 shrink-0">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 100 100">
+<!-- Background circle -->
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#35343e" stroke-width="15"></circle>
+<!-- Operational Segment -->
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#10b981" stroke-dasharray="251.2" stroke-dashoffset="10" stroke-linecap="butt" stroke-width="15"></circle>
+<!-- Fault Segment (Simulated) -->
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#ef4444" stroke-dasharray="251.2" stroke-dashoffset="240" stroke-linecap="butt" stroke-width="15" transform="rotate(350 50 50)"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-mono-label text-on-surface-variant text-[10px] uppercase">Total</span>
+<span class="font-title-lg text-on-background font-bold">1.4k</span>
+</div>
+</div>
+<!-- Line Chart Placeholder (Health Trend) -->
+<div class="flex-1 h-full flex flex-col pt-4">
+<div class="text-sm text-on-surface-variant mb-2">Health Trend (24h)</div>
+<div class="flex-1 relative border-l border-b border-outline-variant/30 flex items-end">
+<!-- Faux Line -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<path class="drop-shadow-[0_4px_4px_rgba(79,70,229,0.3)]" d="M 0 20 L 20 25 L 40 15 L 60 30 L 80 10 L 100 5" fill="none" stroke="#4f46e5" stroke-width="2"></path>
+<path d="M 0 100 L 0 20 L 20 25 L 40 15 L 60 30 L 80 10 L 100 5 L 100 100 Z" fill="url(#trend-gradient)" opacity="0.2"></path>
+<defs>
+<lineargradient id="trend-gradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#4f46e5" stop-opacity="1"></stop>
+<stop offset="100%" stop-color="#4f46e5" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+<div class="flex justify-between text-xs text-on-surface-variant mt-2 font-mono-label">
+<span>00:00</span>
+<span>06:00</span>
+<span>12:00</span>
+<span>18:00</span>
+<span>Now</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Snackbar (Hidden by default) -->
+<div class="fixed bottom-6 right-6 glass-panel border border-[#10b981]/30 text-on-surface px-4 py-3 rounded-lg shadow-xl flex items-center gap-3 transform translate-y-full opacity-0 transition-all duration-300 z-50 min-w-[300px]" id="snackbar">
+<div class="w-8 h-8 rounded-full bg-[#10b981]/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[#10b981] text-[18px]">check</span>
+</div>
+<div>
+<div class="font-label-md text-label-md font-semibold text-on-background">Action Successful</div>
+<div class="font-body-md text-body-md text-on-surface-variant text-sm">Fault reported successfully. Maintenance crew dispatched.</div>
+</div>
+<button class="ml-auto text-on-surface-variant hover:text-on-background" onclick="this.parentElement.classList.add('translate-y-full', 'opacity-0')">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+</body></html>
